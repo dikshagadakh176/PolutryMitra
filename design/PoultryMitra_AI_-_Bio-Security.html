@@ -1,0 +1,424 @@
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PoultryMitra AI - Bio-Security &amp; Health Monitoring</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "secondary-container": "#dae2fd",
+              "surface-container-high": "#dce9ff",
+              "tertiary": "#1b6b51",
+              "on-surface": "#0b1c30",
+              "primary-fixed": "#6ffbbe",
+              "background": "#f8f9ff",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#eff4ff",
+              "primary-fixed-dim": "#4edea3",
+              "tertiary-fixed": "#a6f2d1",
+              "on-primary-fixed": "#002113",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#3c4a42",
+              "on-secondary-container": "#5c647a",
+              "secondary-fixed-dim": "#bec6e0",
+              "on-primary-container": "#00422b",
+              "secondary": "#565e74",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "on-primary-fixed-variant": "#005236",
+              "outline": "#6c7a71",
+              "outline-variant": "#bbcabf",
+              "on-tertiary-fixed": "#002116",
+              "on-error-container": "#93000a",
+              "inverse-surface": "#213145",
+              "on-tertiary-fixed-variant": "#00513b",
+              "surface-tint": "#006c49",
+              "surface-container-highest": "#d3e4fe",
+              "on-secondary-fixed-variant": "#3f465c",
+              "on-secondary": "#ffffff",
+              "tertiary-container": "#67b193",
+              "surface": "#f8f9ff",
+              "on-tertiary-container": "#00422f",
+              "primary": "#006c49",
+              "on-background": "#0b1c30",
+              "surface-variant": "#d3e4fe",
+              "inverse-primary": "#4edea3",
+              "tertiary-fixed-dim": "#8bd6b6",
+              "surface-bright": "#f8f9ff",
+              "surface-dim": "#cbdbf5",
+              "secondary-fixed": "#dae2fd",
+              "primary-container": "#10b981",
+              "inverse-on-surface": "#eaf1ff",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e5eeff",
+              "on-secondary-fixed": "#131b2e",
+              "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "gutter": "1.5rem",
+              "space-xs": "0.25rem",
+              "space-sm": "0.5rem",
+              "margin": "2rem",
+              "space-xl": "2.5rem"
+            },
+            "fontFamily": {
+              "label-sm": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-xl": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-lg-mobile": ["Inter"],
+              "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+              "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+              "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+              "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+              "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-full flex flex-col m-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary border-b border-outline-variant dark:border-outline sticky top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl">agriculture</span>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">PoultryMitra AI</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-sm">security</span>
+<span class="text-label-md font-label-md">Bio-Security Active Level: Tier 1</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-3 py-2 rounded-lg font-label-md hover:bg-opacity-90 transition-all duration-200">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+<span class="hidden sm:inline">Vet Escalation</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-16 z-40 p-space-md bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<!-- Farm Header Profile -->
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional enterprise farm manager avatar portrait wearing a clean agricultural technician uniform against a neutral, brightly lit modern agricultural control room background, professional tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1D1gm--Cc4ETZf9gXLu0zH3QTWN40FMOAAbn_vtn4FAxiZMrM4fqhsQHK4h_GIE11zycV91cIitTqFM_56_osT9gaMu1l_VcOyRY993NzT7ImUCk6pXG8IeFaJOVOfb7tGE6Spmx2loUqc07OPBFoDLBqMdy2ve7ByXp6hlSa9d5j4_Odjl_nNmnGOz-uyF67-jFL3E3gOtv4y-ydJ9CQAeaIHAIIvdZw0XRpkaM"/>
+<div class="overflow-hidden">
+<h4 class="text-headline-sm font-headline-sm truncate">GreenValley Poultry</h4>
+<p class="text-body-sm text-on-surface-variant truncate">Batch #402 Active</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Flock Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all duration-200 scale-0.98x" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-label-md font-label-md">Bio-Security</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Help &amp; Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 overflow-y-auto p-4 md:p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header / Intro Banner -->
+<div class="mb-6 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="text-headline-lg md:text-headline-xl font-headline-xl text-on-surface">Bio-Security &amp; Health Monitoring</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time environmental triggers, preventative advisory logs, and strict farm sanitation protocols.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-sm">verified_user</span> System Operational
+                    </span>
+</div>
+</div>
+<!-- Bento Grid Layout for Bio-Security Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Active Bio-Security Rules & Climate Spikes Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">warning</span> Active Bio-Security &amp; Climate Triggers
+                            </h3>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-on-error-container text-label-sm font-label-sm">2 Alerts Triggered</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Monitoring micro-climate thresholds and automated perimeter compliance across all 4 houses.</p>
+<div class="space-y-3">
+<div class="p-3 bg-error-container bg-opacity-30 border border-error rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">air</span>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="text-label-md font-label-md text-on-surface">Ammonia Spike Detected - House #2</h4>
+<span class="text-body-sm text-error font-bold">24.5 ppm</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Advisory: Increase ventilation rate by 15% immediately. Check litter moisture levels to prevent respiratory stress.</p>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low border border-outline-variant rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary mt-0.5">thermostat</span>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="text-label-md font-label-md text-on-surface">Thermal Fluctuation Warning - House #4</h4>
+<span class="text-body-sm text-tertiary font-bold">31.2°C</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Advisory: Temperature exceeds optimal brood range by +1.5°C. Cooling pads engagement recommended.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Last Sensor Calibration: 4 hours ago</span>
+<button class="text-primary text-label-md font-label-md hover:underline flex items-center gap-1">
+                            View All Telemetry <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Safe Veterinary Escalation Pathway -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">local_hospital</span>
+<h3 class="text-headline-md font-headline-md">Vet Escalation</h3>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Non-diagnostic advisory pathways for expert review and telemetry export.</p>
+<div class="p-4 bg-surface-container-low rounded-xl mb-4">
+<div class="flex items-center gap-3 mb-2">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a licensed avian veterinarian professional in a clean white lab coat smiling warmly in an office setting with digital veterinary records displayed on a monitor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARjDT9g8XiTaPQ0TSYr-ybNZmlk5mRpcCMH2TvoFKvYrJq9WZsWM8ZC3FtnC_pqIwl9eDaH7lC3-mbvJN0KTsPnZok1BHH55Az-M0-RlMaHZfiw51t6IXM9gdUeMwPkiZSJyFaXCkdJO4rrGzkCOvsNk-SbGvr5DoHYya-O5GeuTa1QjfRtjqlDBNaOyMyhOAtZ3eD11Qj3V-0pMTl4_iyNVl3kuwWuQz2mF0LsInW"/>
+<div>
+<h4 class="text-label-md font-label-md">Dr. Sarah Jenkins, DVM</h4>
+<p class="text-body-sm text-on-surface-variant">Regional Lead Advisor</p>
+</div>
+</div>
+<div class="text-body-sm text-on-surface-variant space-y-1">
+<p>Status: <span class="text-primary font-bold">On Call / Available</span></p>
+<p>Response Time: ~15 mins</p>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:bg-opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">send</span> Request Veterinary Review
+                    </button>
+</div>
+</div>
+<!-- Secondary Grid: Schedules & Checklists -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<!-- Vaccination & Medication Schedule Logs -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">vaccines</span> Vaccination &amp; Medication Logs
+                        </h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advisory Schedule</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Recorded preventive health measures and upcoming prophylaxis milestones.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
+<th class="py-3 px-2">Batch/House</th>
+<th class="py-3 px-2">Treatment / Vaccine</th>
+<th class="py-3 px-2">Scheduled Date</th>
+<th class="py-3 px-2">Status</th>
+</tr>
+</thead>
+<tbody class="text-body-md">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low">
+<td class="py-3 px-2 font-medium">House #1</td>
+<td class="py-3 px-2">Newcastle Disease (B1)</td>
+<td class="py-3 px-2">Oct 24, 2023</td>
+<td class="py-3 px-2"><span class="px-2 py-0.5 bg-primary-fixed-dim text-on-primary-fixed rounded text-label-sm">Completed</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low">
+<td class="py-3 px-2 font-medium">House #2</td>
+<td class="py-3 px-2">Infectious Bronchitis</td>
+<td class="py-3 px-2">Nov 02, 2023</td>
+<td class="py-3 px-2"><span class="px-2 py-0.5 bg-surface-variant text-on-surface rounded text-label-sm">Upcoming</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-2 font-medium">House #3 &amp; #4</td>
+<td class="py-3 px-2">Vitamin Complex Prophylaxis</td>
+<td class="py-3 px-2">Today</td>
+<td class="py-3 px-2"><span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded text-label-sm">In Progress</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quarantine & Sanitation Checklists -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">checklist</span> Quarantine &amp; Sanitation Checklists
+                        </h3>
+<span class="text-label-sm font-label-sm text-primary font-bold">85% Complete</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Mandatory daily biosecurity sanitation protocols for personnel and equipment.</p>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<span class="text-label-md font-label-md text-on-surface line-through">Footbath disinfection &amp; replenishment at Gate A</span>
+<p class="text-body-sm text-on-surface-variant">Completed at 06:00 AM by Farm Crew</p>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<span class="text-label-md font-label-md text-on-surface line-through">Perimeter wild bird netting inspection</span>
+<p class="text-body-sm text-on-surface-variant">Completed at 07:30 AM</p>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<span class="text-label-md font-label-md text-on-surface">UV Sterilization cycle for feed delivery lock</span>
+<p class="text-body-sm text-on-surface-variant">Scheduled for 02:00 PM</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Visitor Log & Mortality Logs -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-12">
+<!-- Visitor Log -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">badge</span> Visitor Access Log
+                        </h3>
+<button class="px-3 py-1.5 bg-surface-container-low text-primary rounded-lg text-label-sm font-label-sm hover:bg-surface-variant">Add Visitor</button>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Strict bio-security tracking for external contractors, feed delivery, and inspectors.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">person</span>
+<div>
+<h4 class="text-label-md font-label-md">Mark R. (Feed Delivery Driver)</h4>
+<p class="text-body-sm text-on-surface-variant">Checked In: 09:15 AM • Vehicle #KA-04-8821</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-primary-fixed-dim text-on-primary-fixed text-label-sm rounded">On Site</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">engineering</span>
+<div>
+<h4 class="text-label-md font-label-md">ElectroCorp Maintenance Team</h4>
+<p class="text-body-sm text-on-surface-variant">Checked Out: 11:30 AM • Sanitized</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-variant text-on-surface text-label-sm rounded">Departed</span>
+</div>
+</div>
+</div>
+<!-- Mortality Event Logs -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-error">analytics</span> Mortality Event Logs
+                        </h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Within Tolerable Limit (&lt;0.5%)</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4">Daily recorded mortality tracking and automated trend categorization.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border-l-4 border-error">
+<div>
+<h4 class="text-label-md font-label-md">House #2 - Daily Count: 4 birds</h4>
+<p class="text-body-sm text-on-surface-variant">Logged by Supervisor • Non-diagnostic natural culling</p>
+</div>
+<span class="text-body-sm text-on-surface-variant font-medium">Yesterday, 08:00 AM</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border-l-4 border-primary">
+<div>
+<h4 class="text-label-md font-label-md">House #1 - Daily Count: 1 bird</h4>
+<p class="text-body-sm text-on-surface-variant">Logged by Supervisor • Normal baseline</p>
+</div>
+<span class="text-body-sm text-on-surface-variant font-medium">Oct 23, 08:00 AM</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="md:hidden flex justify-around items-center h-16 bg-surface dark:bg-inverse-surface border-t border-outline-variant fixed bottom-0 left-0 right-0 z-50 px-2">
+<a class="flex flex-col items-center justify-center flex-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-label-sm font-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span class="text-label-sm font-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-label-sm font-label-sm">Bio-Security</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-xl">inventory</span>
+<span class="text-label-sm font-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+</body></html>

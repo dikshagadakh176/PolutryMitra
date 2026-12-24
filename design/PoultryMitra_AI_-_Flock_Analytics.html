@@ -1,0 +1,352 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PoultryMitra AI - Flock Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "secondary-container": "#dae2fd",
+              "surface-container-high": "#dce9ff",
+              "tertiary": "#1b6b51",
+              "on-surface": "#0b1c30",
+              "primary-fixed": "#6ffbbe",
+              "background": "#f8f9ff",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#eff4ff",
+              "primary-fixed-dim": "#4edea3",
+              "tertiary-fixed": "#a6f2d1",
+              "on-primary-fixed": "#002113",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#3c4a42",
+              "on-secondary-container": "#5c647a",
+              "secondary-fixed-dim": "#bec6e0",
+              "on-primary-container": "#00422b",
+              "secondary": "#565e74",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "on-primary-fixed-variant": "#005236",
+              "outline": "#6c7a71",
+              "outline-variant": "#bbcabf",
+              "on-tertiary-fixed": "#002116",
+              "on-error-container": "#93000a",
+              "inverse-surface": "#213145",
+              "on-tertiary-fixed-variant": "#00513b",
+              "surface-tint": "#006c49",
+              "surface-container-highest": "#d3e4fe",
+              "on-secondary-fixed-variant": "#3f465c",
+              "on-secondary": "#ffffff",
+              "tertiary-container": "#67b193",
+              "surface": "#f8f9ff",
+              "on-tertiary-container": "#00422f",
+              "primary": "#006c49",
+              "on-background": "#0b1c30",
+              "surface-variant": "#d3e4fe",
+              "inverse-primary": "#4edea3",
+              "tertiary-fixed-dim": "#8bd6b6",
+              "surface-bright": "#f8f9ff",
+              "surface-dim": "#cbdbf5",
+              "secondary-fixed": "#dae2fd",
+              "primary-container": "#10b981",
+              "inverse-on-surface": "#eaf1ff",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e5eeff",
+              "on-secondary-fixed": "#131b2e",
+              "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "gutter": "1.5rem",
+              "space-xs": "0.25rem",
+              "space-sm": "0.5rem",
+              "margin": "2rem",
+              "space-xl": "2.5rem"
+            },
+            "fontFamily": {
+              "label-sm": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-xl": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-lg-mobile": ["Inter"],
+              "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+              "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+              "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+              "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+              "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary w-full fixed top-0 z-50">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-7xl mx-auto h-16">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-3xl">agriculture</span>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">PoultryMitra AI</span>
+</div>
+<div class="hidden md:flex items-center space-x-4">
+<span class="text-label-md font-label-md bg-surface-variant text-on-surface-variant px-3 py-1.5 rounded-lg">Farm ID: GV-402</span>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold" data-alt="A professional portrait of an agricultural farm manager in a clean white environment, professional lighting, photorealistic modern portrait style, highlighting trustworthy and experienced farm operations leadership." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAGpT802CekMCeGbG0Cp3psiDvbug0Gi1GwpyW_Y93JduTtyanIxoUCFHA2HyJUTp6QHe2xf1htqtl-dbMp6HSQZHsxbPvts8UwoaAQrAaTaHp4-4AkAfJAa4Lr2tBN8HcxQ1vYG_KaeV9Ni0CC4SXgF3FOJIc4gLDTQ14ewNGmjaMvB3cA8gOrg26Hs8uMzqGfLl2DAb709cHza3_is8vHqMPDuVMN8ZfgFBS7J-LI')"></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 z-40 p-space-md bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline pt-20">
+<div class="flex items-center space-x-3 mb-space-lg px-2">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center font-bold text-primary" data-alt="A high-tech digital avatar icon representing GreenValley Poultry farm management, featuring sleek minimal vector aesthetics with emerald green highlights and clean corporate typography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFIYKuVlTI1Psvw1nGyh6YNnpfrHGkGYiU25mYexO4sL2nChIWNxT_WP3ktI_bIPJMIP4pK__wCJgoXBsaUh1ZTJf--Y6FxaCxSgyKmLdY-_k2DFL_lDYN_oWN6_b7CZRyxXBYAGJftdE3qKbjKEg4eBfKIck-q2w24YXfJnuegomZa6GDZfsKb6l9xFmnqQvHLXKVZzobgWDOG04ZllKCn2OxyOc3kbSTlN8bKlDG')"></div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface dark:text-surface">GreenValley Poultry</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Batch #402 Active</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-label-md font-label-md">Flock Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-label-md font-label-md">Bio-Security</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Help &amp; Support</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-error hover:bg-error-container rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-4 md:p-8 max-w-7xl mx-auto w-full">
+<!-- Header & Batch Filters -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-background">Flock Performance Analytics</h1>
+<p class="text-body-md text-on-surface-variant">Real-time telemetry, predictive growth models, and bio-metric benchmarking.</p>
+</div>
+<!-- Batch Comparison Filters -->
+<div class="flex items-center space-x-2 bg-surface-container-low p-1.5 rounded-xl border border-outline-variant">
+<span class="text-label-sm font-label-sm px-2 text-on-surface-variant">Batch Filter:</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-md font-label-md shadow-sm">Batch #402 (Current)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface hover:bg-surface-variant text-label-md font-label-md">Batch #401</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface hover:bg-surface-variant text-label-md font-label-md">Cobb 500 Std</button>
+</div>
+</div>
+<!-- Data Quality & Completeness Note Banner -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 mb-8 flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary mt-0.5">verified</span>
+<div class="flex-1">
+<h3 class="text-headline-sm font-headline-sm text-on-background">Telemetry Data Quality: 99.4% Complete</h3>
+<p class="text-body-sm text-on-surface-variant">IoT scale integration active across all 4 houses. Environmental sensors reporting at 10-second intervals. Next AI model confidence sync scheduled in 14 minutes.</p>
+</div>
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-full">Optimal Sync</span>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Growth Curve Card -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Growth Curve vs. Cobb 500 Standard</h3>
+<p class="text-body-sm text-on-surface-variant">Average sample weight (grams) across 28 days</p>
+</div>
+<span class="flex items-center text-primary text-label-sm font-label-sm bg-primary-container/20 px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span> +4.2% vs Target
+              </span>
+</div>
+<!-- Simulated Chart Visual -->
+<div class="h-64 w-full bg-surface-container-low rounded-lg p-4 flex flex-col justify-end relative overflow-hidden">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none opacity-20">
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+</div>
+<!-- SVG Graph Representation -->
+<svg class="absolute inset-0 w-full h-full p-4" preserveaspectratio="none" viewbox="0 0 500 200">
+<!-- Target line -->
+<path d="M 0 180 Q 125 140 250 90 T 500 20" fill="none" stroke="#6c7a71" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Actual Growth line -->
+<path d="M 0 185 Q 125 130 250 75 T 500 10" fill="none" stroke="#10b981" stroke-width="3"></path>
+</svg>
+<div class="flex justify-between text-label-sm text-on-surface-variant relative z-10 mt-auto pt-2 border-t border-outline-variant">
+<span>Day 7</span>
+<span>Day 14</span>
+<span>Day 21</span>
+<span>Day 28 (Today)</span>
+</div>
+</div>
+</div>
+<!-- FCR Metric Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-headline-sm font-headline-sm text-on-background">Feed Conversion Ratio (FCR)</h3>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Lower ratio indicates superior efficiency</p>
+<div class="text-headline-xl text-primary font-bold mb-2">1.34</div>
+<p class="text-body-sm text-on-surface-variant mb-6">Target benchmark: <span class="text-on-background font-semibold">1.38</span></p>
+<!-- Progress bar breakdown -->
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-label-sm mb-1">
+<span>Starter Phase</span>
+<span class="font-semibold">1.22 FCR</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm mb-1">
+<span>Grower Phase</span>
+<span class="font-semibold">1.34 FCR</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[72%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant mt-4 flex items-center justify-between text-label-sm">
+<span class="text-on-surface-variant">Efficiency Rating</span>
+<span class="text-primary font-bold">Top 5% Regional Farm</span>
+</div>
+</div>
+</div>
+<!-- Secondary Grid: Mortality & Feed Trends -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Mortality Rate Curves -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Mortality Rate vs Benchmark</h3>
+<p class="text-body-sm text-on-surface-variant">Cumulative percentage loss per week</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2.5 py-1 rounded-lg text-label-sm">Total: 1.8%</span>
+</div>
+<div class="h-48 bg-surface-container-low rounded-lg p-4 flex flex-col justify-end relative overflow-hidden mb-4">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none opacity-20">
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full p-4" preserveaspectratio="none" viewbox="0 0 400 150">
+<!-- Industry Benchmark -->
+<path d="M 0 120 Q 133 100 266 70 T 400 40" fill="none" stroke="#ba1a1a" stroke-dasharray="3" stroke-width="2"></path>
+<!-- Actual Mortality -->
+<path d="M 0 130 Q 133 115 266 90 T 400 65" fill="none" stroke="#10b981" stroke-width="3"></path>
+</svg>
+<div class="flex justify-between text-label-sm text-on-surface-variant relative z-10 mt-auto pt-2 border-t border-outline-variant">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface-container-low p-3 rounded-lg">
+<span class="text-on-surface-variant">AI Diagnostic Insight:</span>
+<span class="text-on-background font-semibold">Mortality tracking 0.9% below regional average.</span>
+</div>
+</div>
+<!-- Feed Consumption Trends -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Feed Consumption Trends</h3>
+<p class="text-body-sm text-on-surface-variant">Daily intake per 1,000 birds (kg)</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2.5 py-1 rounded-lg text-label-sm">Total: 14.2 Tons</span>
+</div>
+<div class="h-48 bg-surface-container-low rounded-lg p-4 flex items-end justify-between gap-2 mb-4">
+<!-- Bar chart simulation -->
+<div class="w-full bg-primary/20 hover:bg-primary/40 transition-all rounded-t h-[30%] relative group">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-150 transition-opacity">210kg</span>
+</div>
+<div class="w-full bg-primary/30 hover:bg-primary/50 transition-all rounded-t h-[45%] relative group"></div>
+<div class="w-full bg-primary/40 hover:bg-primary/60 transition-all rounded-t h-[60%] relative group"></div>
+<div class="w-full bg-primary/50 hover:bg-primary/70 transition-all rounded-t h-[75%] relative group"></div>
+<div class="w-full bg-primary/60 hover:bg-primary/80 transition-all rounded-t h-[82%] relative group"></div>
+<div class="w-full bg-primary/80 hover:bg-primary/90 transition-all rounded-t h-[90%] relative group"></div>
+<div class="w-full bg-primary hover:bg-primary-container transition-all rounded-t h-[100%] relative group"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface-container-low p-3 rounded-lg">
+<span class="text-on-surface-variant">Silo Telemetry:</span>
+<span class="text-on-background font-semibold">Silo A (64% capacity remaining).</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar (Hidden on desktop) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around p-3 z-50">
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center text-primary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-label-sm">Bio-Security</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-sm">Settings</span>
+</a>
+</div>
+</body></html>

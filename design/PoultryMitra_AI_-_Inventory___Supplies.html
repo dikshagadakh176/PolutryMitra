@@ -1,0 +1,434 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PoultryMitra AI - Inventory &amp; Supplies</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-container": "#dae2fd",
+          "surface-container-high": "#dce9ff",
+          "tertiary": "#1b6b51",
+          "on-surface": "#0b1c30",
+          "primary-fixed": "#6ffbbe",
+          "background": "#f8f9ff",
+          "on-tertiary": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "primary-fixed-dim": "#4edea3",
+          "tertiary-fixed": "#a6f2d1",
+          "on-primary-fixed": "#002113",
+          "error-container": "#ffdad6",
+          "on-surface-variant": "#3c4a42",
+          "on-secondary-container": "#5c647a",
+          "secondary-fixed-dim": "#bec6e0",
+          "on-primary-container": "#00422b",
+          "secondary": "#565e74",
+          "on-error": "#ffffff",
+          "error": "#ba1a1a",
+          "on-primary-fixed-variant": "#005236",
+          "outline": "#6c7a71",
+          "outline-variant": "#bbcabf",
+          "on-tertiary-fixed": "#002116",
+          "on-error-container": "#93000a",
+          "inverse-surface": "#213145",
+          "on-tertiary-fixed-variant": "#00513b",
+          "surface-tint": "#006c49",
+          "surface-container-highest": "#d3e4fe",
+          "on-secondary-fixed-variant": "#3f465c",
+          "on-secondary": "#ffffff",
+          "tertiary-container": "#67b193",
+          "surface": "#f8f9ff",
+          "on-tertiary-container": "#00422f",
+          "primary": "#006c49",
+          "on-background": "#0b1c30",
+          "surface-variant": "#d3e4fe",
+          "inverse-primary": "#4edea3",
+          "tertiary-fixed-dim": "#8bd6b6",
+          "surface-bright": "#f8f9ff",
+          "surface-dim": "#cbdbf5",
+          "secondary-fixed": "#dae2fd",
+          "primary-container": "#10b981",
+          "inverse-on-surface": "#eaf1ff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container": "#e5eeff",
+          "on-secondary-fixed": "#131b2e",
+          "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-xl": "2.5rem"
+        },
+        "fontFamily": {
+          "label-sm": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-md": ["Inter"],
+          "body-sm": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-xl": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "headline-sm": ["Inter"]
+        },
+        "fontSize": {
+          "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "headline-xl": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+          "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+          "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+          "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full bg-surface text-primary sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">agriculture</span>
+<span class="text-headline-md font-headline-md font-extrabold text-primary">PoultryMitra AI</span>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all duration-200">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="text-label-md font-label-md">Alerts</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional enterprise farm manager headshot portrait with confident demeanor, high clarity, clean lighting, wearing a smart casual agricultural tech polo shirt in a bright modern office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAngFTd2IAFxiQTX-eCEJ53wya9XaCVxpxYPzaYCbkHTZIaJFtZqu1wczqaX4zeLUDqAnVpI_Q5ysB9GBLWVY_VcH1WTnefbiAAWdK7Ne0KV5mwaQH3y3CVK0mIVkb6XWGyAdgJ7n3JV1m-zQURh-Uol9OMMp4dQE_VtLVbUGbDvy4gBylQZgw3yh98P0p9fRwFkYoOfXD67mNQe3RmSHN4T5ppvyIPouE99_j3JoT2"/>
+<span class="text-label-md font-label-md font-bold text-on-surface">GreenValley Farm</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 z-40 p-space-md bg-surface-container-low text-primary border-r border-outline-variant">
+<div class="flex items-center gap-3 mb-space-xl pt-2">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="A high resolution company logo icon showing modern agricultural technology and automated poultry farm management with green accents and clean typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJtelj-bZnikJPRkM8-4cJ7b389QZCjlgW_M3a19mPzSmV0DN7Xug59SL2klpNGc58nVvKLUX1qCzsFO2KUJ-HRBytDBzbiqDYl_0mc_mKyOGiHGvWalJamu3BNqxYCI_iTbzOpJvTGtJMIsq5vwyY4GX4vl4Yh1RAlwcYPXLJ-yGyL9fyXV_x7t1gvfJgy2AVB1M4PW_O_kP-XRQaIxpAXH_DZkTugK1KtN_gg4HT"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary">GreenValley Poultry</h2>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Batch #402 Active</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span class="text-label-md font-label-md">Flock Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">security</span>
+<span class="text-label-md font-label-md">Bio-Security</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">inventory</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+<span class="text-label-sm font-label-sm">Help &amp; Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span class="text-label-sm font-label-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-4 md:p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header & Banner Alert -->
+<div class="mb-space-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-background">Inventory &amp; Supplies</h1>
+<p class="text-body-md text-on-surface-variant">Real-time tracking of feed stocks, vaccines, disinfectants, and automated re-order thresholds.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-high text-on-surface px-4 py-2 rounded-lg text-label-md font-label-md hover:bg-surface-variant transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+          Export Logs
+        </button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg text-label-md font-label-md hover:opacity-90 transition-all flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined text-lg">add</span>
+          New Re-Order
+        </button>
+</div>
+</div>
+<!-- Automated Low-Stock Alert Banner -->
+<div class="bg-error-container text-on-error-container p-4 rounded-xl mb-space-lg flex items-start md:items-center justify-between gap-4 border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl text-error">warning</span>
+<div>
+<h2 class="text-headline-sm font-headline-sm">Low Stock Alert: Grower Feed Batch #B-12</h2>
+<p class="text-body-sm">Current reserves at 14% capacity (18 bags remaining). Estimated depletion in 36 hours based on daily flock consumption.</p>
+</div>
+</div>
+<button class="bg-error text-on-error px-4 py-2 rounded-lg text-label-sm font-label-sm font-bold whitespace-nowrap hover:opacity-90 transition-all">
+        Quick Re-Order
+      </button>
+</div>
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg mb-space-lg">
+<!-- Feed Stock Levels Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Feed Stock Levels</h3>
+<span class="px-3 py-1 bg-primary-fixed-dim text-on-primary-fixed rounded-full text-label-sm font-label-sm">Optimal Status</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Granular overview of Starter, Grower, and Finisher feeds distributed across silo compartments.</p>
+<div class="space-y-4">
+<!-- Starter Feed -->
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-label-md text-on-background font-bold">Starter Feed (Crumbles)</span>
+<span class="text-label-sm text-primary font-bold">142 Bags (85%)</span>
+</div>
+<div class="w-full bg-surface-dim h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Grower Feed -->
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-label-md text-on-background font-bold">Grower Feed (Pellets)</span>
+<span class="text-label-sm text-error font-bold">18 Bags (14%) - Critical</span>
+</div>
+<div class="w-full bg-surface-dim h-2.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 14%"></div>
+</div>
+</div>
+<!-- Finisher Feed -->
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-label-md text-on-background font-bold">Finisher Feed (High Energy)</span>
+<span class="text-label-sm text-tertiary font-bold">94 Bags (68%)</span>
+</div>
+<div class="w-full bg-surface-dim h-2.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Auto-reorder threshold configured at 20%</span>
+<a class="text-primary font-bold hover:underline" href="#">Manage Silo Sensors →</a>
+</div>
+</div>
+<!-- Quick Re-Order Logs Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Quick Re-Order Logs</h3>
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Recent supplier dispatches and automated replenishment logs.</p>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md font-bold text-on-background">AgriFeed Corp</span>
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface text-label-sm rounded">Delivered</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">50x Finisher Bags • Oct 24</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md font-bold text-on-background">VaxCare Labs</span>
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed text-label-sm rounded">In Transit</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">ND+IB Live Vaccine • Oct 26</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md font-bold text-on-background">BioClean Solutions</span>
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface text-label-sm rounded">Delivered</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Quaternary Disinfectant • Oct 20</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<button class="w-full py-2 bg-surface-container-high text-on-surface rounded-lg text-label-md font-label-md hover:bg-surface-variant transition-all">
+            View All Purchase Orders
+          </button>
+</div>
+</div>
+</div>
+<!-- Secondary Data Grid Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-lg">
+<!-- Vaccine & Medicine Stock -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Vaccines &amp; Medicine Stock</h3>
+<span class="material-symbols-outlined text-tertiary">vaccines</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Cold-chain monitored medical inventory and dosages.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-sm">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant font-label-md">
+<th class="py-2.5">Item Name</th>
+<th class="py-2.5">Category</th>
+<th class="py-2.5">Stock Level</th>
+<th class="py-2.5">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-3 font-bold text-on-background">Newcastle Disease Vaccine</td>
+<td class="py-3 text-on-surface-variant">Live Virus</td>
+<td class="py-3">450 Doses</td>
+<td class="py-3"><span class="px-2 py-1 bg-primary-fixed-dim text-on-primary-fixed rounded text-label-sm">Safe (Cold Storage)</span></td>
+</tr>
+<tr>
+<td class="py-3 font-bold text-on-background">Enrofloxacin Antibiotic</td>
+<td class="py-3 text-on-surface-variant">Liquid Oral</td>
+<td class="py-3">12 Liters</td>
+<td class="py-3"><span class="px-2 py-1 bg-primary-fixed-dim text-on-primary-fixed rounded text-label-sm">Optimal</span></td>
+</tr>
+<tr>
+<td class="py-3 font-bold text-on-background">Vitamin B-Complex + Electrolytes</td>
+<td class="py-3 text-on-surface-variant">Supplement</td>
+<td class="py-3">8 Packets</td>
+<td class="py-3"><span class="px-2 py-1 bg-error-container text-on-error-container rounded text-label-sm">Low Stock</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Water Disinfectant Inventory -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Water Disinfectant Inventory</h3>
+<span class="material-symbols-outlined text-primary">water_drop</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Sanitizers and chlorine levels for bio-security pipelines.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-sm">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant font-label-md">
+<th class="py-2.5">Disinfectant Agent</th>
+<th class="py-2.5">Concentration</th>
+<th class="py-2.5">Available Volume</th>
+<th class="py-2.5">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-3 font-bold text-on-background">Chlorine Dioxide Solution</td>
+<td class="py-3 text-on-surface-variant">10% Stabilized</td>
+<td class="py-3">35 Liters</td>
+<td class="py-3"><span class="px-2 py-1 bg-primary-fixed-dim text-on-primary-fixed rounded text-label-sm">Optimal</span></td>
+</tr>
+<tr>
+<td class="py-3 font-bold text-on-background">Hydrogen Peroxide Sanitizer</td>
+<td class="py-3 text-on-surface-variant">35% Food Grade</td>
+<td class="py-3">18 Liters</td>
+<td class="py-3"><span class="px-2 py-1 bg-primary-fixed-dim text-on-primary-fixed rounded text-label-sm">Optimal</span></td>
+</tr>
+<tr>
+<td class="py-3 font-bold text-on-background">Iodophor Sanitizing Agent</td>
+<td class="py-3 text-on-surface-variant">1.75% Iodine</td>
+<td class="py-3">4 Liters</td>
+<td class="py-3"><span class="px-2 py-1 bg-error-container text-on-error-container rounded text-label-sm">Re-order</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Supplier Management & Batch Allocation Tracking -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Supplier Management -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Supplier Management</h3>
+<button class="text-primary text-label-md font-label-md hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-base">add</span> Add Vendor
+          </button>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Verified enterprise partners and contracted agricultural distributors.</p>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="A professional corporate logo icon representing an industrial agricultural feed supplier with green stylized leaf and wheat graphics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQyeoc4p24uqy0UJgUAnKsWM8BJHwFXPVN0udggeCp-OTreB3UspeBvqGtxfpmSr0nRsRRZLx3a2EpUI6Vvza2cTe2QpDPhcX0ZwMOELs01JGqPbXbTU2xVNlfTehaCVDUrEANYPxCyO3Q7aQKu2nck0IjVaaZKZjkL0wOLf-1xAmEgd8QCH859tC53bg39BAgXaVWTb6I15JWFFsXsSuHM43XdKRSGN7w8pMtIQ_7"/>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-on-background">AgriFeed Corp</h4>
+<p class="text-body-sm text-on-surface-variant">Primary Feed Supplier • 99% On-time</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-bold">Verified</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="A clean modern medical supply company logo featuring a blue medical cross combined with a green pharmaceutical capsule icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFqqSVLO54_03bHfcGdW_EUdnmy9dlqMzJZ6zMB8YGcfRTR5BqWJNNDpu7KXeNPx6YB9hJyauRAkMa8Hv8HBzR80rYbuqzrVEGxeSFQNUzadkegiTdGpzUZmSZxO57JXPVtitLe0OL78OGtyQU3PiQPofQQuShFKSNcoWGTiIrBISbsZ-pHDMelyqiMU7ay-Cml3BEd4HtV41xepJd5XjgylTK1Pom52rsWCrPAK76"/>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-on-background">VaxCare Labs</h4>
+<p class="text-body-sm text-on-surface-variant">Cold-Chain Vaccines • 24h SLA</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-bold">Verified</span>
+</div>
+</div>
+</div>
+<!-- Batch Allocation Tracking -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-space-md">
+<h3 class="text-headline-md font-headline-md text-on-background">Batch Allocation Tracking</h3>
+<span class="material-symbols-outlined text-primary">category</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Resource distribution mapping across active poultry houses.</p>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant flex items-center justify-between">
+<div>
+<h4 class="text-label-md font-label-md font-bold text-on-background">House A - Broiler Batch #402</h4>
+<p class="text-body-sm text-on-surface-variant">Assigned: Starter Crumbles (12 bags/day)</p>
+</div>
+<span class="text-primary text-label-sm font-bold">Active</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant flex items-center justify-between">
+<div>
+<h4 class="text-label-md font-label-md font-bold text-on-background">House B - Layer Batch #309</h4>
+<p class="text-body-sm text-on-surface-variant">Assigned: Finisher Pellets (18 bags/day)</p>
+</div>
+<span class="text-primary text-label-sm font-bold">Active</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

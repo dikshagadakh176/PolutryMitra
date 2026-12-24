@@ -1,0 +1,8 @@
+{
+  "name": "PoultryMitra AI",
+  "description": "Smart Poultry Farm Management & AI Loss Prevention SaaS Platform for flock analytics, bio-security monitoring, inventory, and batch profitability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
