@@ -1,6 +1,6 @@
 import cors, { type CorsOptions } from 'cors';
 import type { RequestHandler } from 'express';
-import helmet = require('helmet');
+import * as helmet from 'helmet';
 import { AppError } from '../common/errors.js';
 import type { AppConfig } from '../config/env.js';
 
