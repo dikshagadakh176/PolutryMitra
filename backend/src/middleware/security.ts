@@ -27,6 +27,7 @@ export function createSecurityMiddleware(config: AppConfig): RequestHandler[] {
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id', 'Idempotency-Key'],
     exposedHeaders: ['X-Request-Id'],
   };
+  const helmetMiddleware = helmet as unknown as () => RequestHandler;
 
-  return [helmet() as RequestHandler, cors(corsOptions)];
+return [helmetMiddleware(), cors(corsOptions)];
 }
