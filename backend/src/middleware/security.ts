@@ -28,5 +28,5 @@ export function createSecurityMiddleware(config: AppConfig): RequestHandler[] {
     exposedHeaders: ['X-Request-Id'],
   };
 
-  return [helmet(), cors(corsOptions)];
+  return [helmet.default(), cors(corsOptions)];
 }
